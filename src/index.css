@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Interview Analyzer Design System - Professional & Clean */
+
+@layer base {
+  :root {
+    /* Core Background & Text */
+    --background: 220 15% 97%;
+    --foreground: 218 25% 15%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 218 25% 15%;
+
+    /* Interactive Elements */
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 25% 15%;
+
+    /* Brand Colors - Professional Blue/Teal */
+    --primary: 200 95% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 200 85% 85%;
+    --primary-dark: 200 95% 35%;
+
+    /* Secondary - Soft Gray */
+    --secondary: 220 15% 95%;
+    --secondary-foreground: 218 25% 25%;
+
+    /* Muted States */
+    --muted: 220 15% 95%;
+    --muted-foreground: 218 15% 45%;
+
+    /* Accent - Success Green */
+    --accent: 142 70% 45%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 142 50% 85%;
+
+    /* States */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Form Elements */
+    --border: 220 13% 88%;
+    --input: 220 13% 94%;
+    --ring: 200 95% 42%;
+
+    /* Design Elements */
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(200, 95%, 42%), hsl(200, 95%, 35%));
+    --gradient-success: linear-gradient(135deg, hsl(142, 70%, 45%), hsl(142, 70%, 38%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220, 15%, 99%), hsl(220, 15%, 96%));
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(220, 15%, 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(220, 15%, 85%);
+    --shadow-md: 0 4px 16px hsl(220, 15%, 80%);
+    --shadow-lg: 0 8px 32px hsl(220, 15%, 75%);
+    --shadow-glow: 0 0 32px hsl(200, 95%, 42%, 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Upload Zone */
+  .upload-zone {
+    @apply border-2 border-dashed border-border bg-gradient-to-br from-card to-muted/50 
+           hover:border-primary/60 hover:bg-primary/5 transition-all duration-300
+           rounded-xl p-8 text-center cursor-pointer;
+  }
+  
+  .upload-zone.drag-over {
+    @apply border-primary bg-primary/10 shadow-lg;
+  }
+
+  /* Progress Animations */
+  .progress-spin {
+    animation: spin 2s linear infinite;
+  }
+  
+  .progress-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* Card Enhancements */
+  .interview-card {
+    @apply bg-gradient-to-br from-card to-card/90 shadow-sm hover:shadow-md 
+           transition-all duration-300 border border-border/50 rounded-xl;
+  }
+  
+  .interview-card:hover {
+    @apply shadow-lg -translate-y-1;
+  }
+
+  /* Status Badges */
+  .status-processing {
+    @apply bg-warning/10 text-warning border border-warning/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .status-ready {
+    @apply bg-accent/10 text-accent border border-accent/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Score Circle */
+  .score-circle {
+    @apply relative inline-flex items-center justify-center w-32 h-32 rounded-full 
+           bg-gradient-to-br from-primary to-primary-dark text-primary-foreground 
+           shadow-lg font-bold text-3xl;
+  }
+}
