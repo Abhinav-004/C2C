@@ -2,6 +2,8 @@ import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Upload as UploadIcon, FileAudio, FileVideo, ArrowRight, Clock, Mail } from "lucide-react";
 import Header from "@/components/Header";
@@ -9,6 +11,9 @@ import Header from "@/components/Header";
 const Upload = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [candidateName, setCandidateName] = useState("");
+  const [candidateEmail, setCandidateEmail] = useState("");
+  const [candidateJobRole, setCandidateJobRole] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -75,6 +80,34 @@ const Upload = () => {
       return;
     }
 
+    if (!candidateName || !candidateEmail || !candidateJobRole) {
+      toast({
+        title: "Missing information",
+        description: "Please fill in all candidate details",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(candidateEmail)) {
+      toast({
+        title: "Invalid email",
+        description: "Please enter a valid email address",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Store candidate details
+    const candidateData = {
+      name: candidateName,
+      email: candidateEmail,
+      jobRole: candidateJobRole,
+      fileName: selectedFile.name,
+    };
+    localStorage.setItem("candidateData", JSON.stringify(candidateData));
+
     toast({
       title: "Upload started",
       description: "Your interview is being processed...",
@@ -110,7 +143,48 @@ const Upload = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Upload Area */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
+            <Card className="interview-card">
+              <CardHeader>
+                <CardTitle className="text-2xl">Candidate Details</CardTitle>
+                <CardDescription>
+                  Please enter the candidate's information
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="candidateName">Name</Label>
+                  <Input
+                    id="candidateName"
+                    type="text"
+                    placeholder="Candidate Name"
+                    value={candidateName}
+                    onChange={(e) => setCandidateName(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="candidateEmail">Email</Label>
+                  <Input
+                    id="candidateEmail"
+                    type="email"
+                    placeholder="Candidate Email"
+                    value={candidateEmail}
+                    onChange={(e) => setCandidateEmail(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="candidateJobRole">Job Role</Label>
+                  <Input
+                    id="candidateJobRole"
+                    type="text"
+                    placeholder="Job Role"
+                    value={candidateJobRole}
+                    onChange={(e) => setCandidateJobRole(e.target.value)}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
             <Card className="interview-card">
               <CardHeader>
                 <CardTitle className="text-2xl">Select Interview File</CardTitle>
@@ -133,12 +207,12 @@ const Upload = () => {
                     onChange={handleFileSelect}
                     className="hidden"
                   />
-
+ 
                   <div className="flex flex-col items-center space-y-4">
                     <div className="p-4 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
                       <UploadIcon className="w-12 h-12 text-primary" />
                     </div>
-
+ 
                     <div className="text-center">
                       <h3 className="text-lg font-semibold mb-2">
                         {selectedFile ? "File Selected" : "Drop your file here"}
@@ -149,7 +223,7 @@ const Upload = () => {
                           : "or click to browse files"
                         }
                       </p>
-
+ 
                       {!selectedFile && (
                         <div className="flex items-center justify-center space-x-4 text-sm text-muted-foreground">
                           <div className="flex items-center">
@@ -165,7 +239,7 @@ const Upload = () => {
                     </div>
                   </div>
                 </div>
-
+ 
                 {selectedFile && (
                   <div className="mt-6 p-4 bg-accent-light rounded-lg border border-accent/20">
                     <div className="flex items-center space-x-3">
@@ -235,7 +309,7 @@ const Upload = () => {
 
             <Button
               onClick={handleUpload}
-              disabled={!selectedFile}
+              disabled={!selectedFile || !candidateName || !candidateEmail || !candidateJobRole}
               className="w-full h-12 text-lg bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary disabled:opacity-50"
             >
               Upload & Analyze
