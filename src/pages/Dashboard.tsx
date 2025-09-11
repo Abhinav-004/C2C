@@ -3,16 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Upload, 
-  FileText, 
-  Calendar, 
-  Clock, 
-  TrendingUp, 
+import {
+  Upload,
+  FileText,
+  Calendar,
+  Clock,
+  TrendingUp,
   Eye,
   Plus,
   BarChart3
 } from "lucide-react";
+import Header from "@/components/Header";
 
 interface Interview {
   id: string;
@@ -78,6 +79,7 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary-light/5 to-accent-light/5 p-4">
+      <Header />
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 pt-8">

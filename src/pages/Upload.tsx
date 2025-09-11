@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Upload as UploadIcon, FileAudio, FileVideo, ArrowRight, Clock, Mail } from "lucide-react";
+import Header from "@/components/Header";
 
 const Upload = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -13,10 +14,10 @@ const Upload = () => {
   const { toast } = useToast();
 
   const acceptedTypes = [
-    "audio/mp3", 
-    "audio/wav", 
-    "audio/mpeg", 
-    "video/mp4", 
+    "audio/mp3",
+    "audio/wav",
+    "audio/mpeg",
+    "video/mp4",
     "video/quicktime",
     "video/x-msvideo"
   ];
@@ -34,10 +35,10 @@ const Upload = () => {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragOver(false);
-    
+
     const files = Array.from(e.dataTransfer.files);
     const file = files[0];
-    
+
     if (file && acceptedTypes.includes(file.type)) {
       setSelectedFile(file);
       toast({
@@ -78,7 +79,7 @@ const Upload = () => {
       title: "Upload started",
       description: "Your interview is being processed...",
     });
-    
+
     // Simulate upload and redirect to processing
     setTimeout(() => {
       navigate("/processing");
@@ -95,6 +96,7 @@ const Upload = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary-light/5 to-accent-light/5 p-4">
+      <Header />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 pt-8">
@@ -131,23 +133,23 @@ const Upload = () => {
                     onChange={handleFileSelect}
                     className="hidden"
                   />
-                  
+
                   <div className="flex flex-col items-center space-y-4">
                     <div className="p-4 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
                       <UploadIcon className="w-12 h-12 text-primary" />
                     </div>
-                    
+
                     <div className="text-center">
                       <h3 className="text-lg font-semibold mb-2">
                         {selectedFile ? "File Selected" : "Drop your file here"}
                       </h3>
                       <p className="text-muted-foreground mb-4">
-                        {selectedFile 
+                        {selectedFile
                           ? `${selectedFile.name} (${formatFileSize(selectedFile.size)})`
                           : "or click to browse files"
                         }
                       </p>
-                      
+
                       {!selectedFile && (
                         <div className="flex items-center justify-center space-x-4 text-sm text-muted-foreground">
                           <div className="flex items-center">

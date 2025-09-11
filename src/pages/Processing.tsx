@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Brain, CheckCircle, Clock, BarChart3 } from "lucide-react";
+import Header from "@/components/Header";
 
 const Processing = () => {
   const [progress, setProgress] = useState(0);
@@ -55,6 +56,7 @@ const Processing = () => {
         <Card className="interview-card">
           <CardContent className="p-8">
             {/* Header */}
+            <Header />
             <div className="text-center mb-8">
               <div className="flex items-center justify-center mb-6">
                 <div className="relative">

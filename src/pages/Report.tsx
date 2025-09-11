@@ -3,17 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Download, 
-  ArrowLeft, 
-  TrendingUp, 
-  MessageSquare, 
-  Clock, 
+import {
+  Download,
+  ArrowLeft,
+  TrendingUp,
+  MessageSquare,
+  Clock,
   Star,
   CheckCircle,
   AlertTriangle,
   Lightbulb
 } from "lucide-react";
+import Header from "@/components/Header";
+import html2pdf from "html2pdf.js";
 
 const Report = () => {
   const { id } = useParams();
@@ -80,8 +82,24 @@ const Report = () => {
     return 'bg-destructive/10 border-destructive/20';
   };
 
+  const handleDownloadPDF = () => {
+    const element = document.querySelector('.max-w-6xl') as HTMLElement;
+    if (!element) return;
+
+    const opt = {
+      margin: 1,
+      filename: `Interview_Report_${reportData.fileName.replace('.mp3', '')}_${new Date().toISOString().split('T')[0]}.pdf`,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save();
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-primary-light/5 to-accent-light/5 p-4">
+      <Header />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8 pt-8">
@@ -106,7 +124,10 @@ const Report = () => {
               </p>
             </div>
           </div>
-          <Button className="bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary">
+          <Button
+            onClick={handleDownloadPDF}
+            className="bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary"
+          >
             <Download className="w-4 h-4 mr-2" />
             Download PDF
           </Button>
